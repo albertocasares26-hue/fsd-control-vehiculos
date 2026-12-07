@@ -32,7 +32,6 @@ A partir de ahí, se ha completado el perfil respetando la aceleración y la fre
 
 De todas formas, el perfil solo es tan bueno como la estimación del límite de adherencia en la que se basa. Por eso, suponer un coeficiente de adherencia μ fijo, tal y como hacía el modelo inicial, es una gran simplificación. En la realidad, el agarre disponible del neumático se reparte entre frenar y girar, el coeficiente de adherencia disminuye ligeramente al aumentar la carga sobre el neumático y la fuerza lateral depende del ángulo de deriva. Debido a esto, el proyecto no se limita a implementar el perfil, sino que estudia cómo cambia al estimar el límite de adherencia con modelos más realistas del neumático.
 
-
 ## Revisión de la literatura
 
 ## Modelos de adherencia implementados
@@ -56,3 +55,12 @@ De todas formas, el perfil solo es tan bueno como la estimación del límite de 
 ## Autor
 
 ## Referencias
+1. Formula Student Germany. *Formula Student Rules 2026*, v1.0. https://www.formulastudent.de/fileadmin/user_upload/all/2026/rules/FS-Rules_2026_v1.0.pdf
+2. Kabzan, J. et al. (2020). AMZ Driverless: The full autonomous racing system. *Journal of Field Robotics*, 37(7), 1267–1294.
+3. Paden, B., Čáp, M., Yong, S. Z., Yershov, D. y Frazzoli, E. (2016). A Survey of Motion Planning and Control Techniques for Self-Driving Urban Vehicles. *IEEE Transactions on Intelligent Vehicles*, 1(1), 33–55. https://doi.org/10.1109/TIV.2016.2578706
+4. Kapania, N. R., Subosits, J. y Gerdes, J. C. (2019). A Sequential Two-Step Algorithm for Fast Generation of Vehicle Racing Trajectories. arXiv:1902.00606. https://arxiv.org/abs/1902.00606
+5. Milliken, W. F. y Milliken, D. L. (1995). *Race Car Vehicle Dynamics*. SAE International.
+6. Pacejka, H. B. (2012). *Tire and Vehicle Dynamics* (3.ª ed.). Butterworth-Heinemann.
+7. Harsh, D. y Shyrokau, B. (2019). Tire Model with Temperature Effects for Formula SAE Vehicle. *Applied Sciences*, 9(24), 5328. https://doi.org/10.3390/app9245328
+8. Harsh, D. (2018). *Full Vehicle Model of a Formula Student Car* (tesis de máster). Delft University of Technology.
+9. Coulter, R. C. (1992). *Implementation of the Pure Pursuit Path Tracking Algorithm* (CMU-RI-TR-92-01). Carnegie Mellon University.
