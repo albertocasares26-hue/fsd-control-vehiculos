@@ -20,6 +20,12 @@ Este proyecto se ha desarrollado en la asignatura Sistemas de Control de Vehícu
 El **modelo base** es el simulador construido durante las prácticas P1-P5: un modelo dinámico de bicicleta (`pasoDinamico`) con estado [X, Y, ψ, vx, vy, r] y entradas [Fx, δ], con neumático lineal saturado por eje y cargas normales estáticas (sin transferencia de carga). Incluye un control de velocidad PI, un ACC para el seguimiento del líder, seguimiento de trayectoria con Pure Pursuit en el autocross (en el skidpad el volante va fijo), un estimador de estado EKF que fusiona GPS e IMU y un frenado de emergencia por TTC. En este modelo base las velocidades de referencia se fijan a mano (velocidad de crucero y punto de frenada en la aceleración, velocidad constante en el resto de pruebas), sin tener en cuenta el agarre disponible; ese es el punto de partida que mejora este proyecto.
 
 ## Motivación
+En el modelo base se partía de una velocidad de referencia fija para cada una de las pruebas, esta velocidad era introducida a mano. Debido a esto se tenía el problema de que por ejemplo el coche desaprovechara las velocidades que podía alcanzar en una recta, o si se observa desde otra perspectiva, si se introducía una velocidad muy elevada el coche no realiza las curvas de forma correcta ya que se podría producir tanto el subviraje como el sobreviraje, lo que conllevaría a tener penalizaciones. 
+
+Por ejemplo: en el autocross, el coche circula a 8 m/s durante toda la vuelta. Esto tiene dos problemas. Por un lado, se desaprovecha el agarre del neumático: en las rectas y en las curvas amplias el coche podría ir mucho más rápido sin perder adherencia, y la vuelta tarda 26,3 s.  Por otro, si se sube la velocidad fija para ganar tiempo, el coche llega demasiado rápido a las curvas cerradas y se sale de la pista. Además, ese valor hay que ajustarlo a mano para cada circuito, y en la competición final el circuito es desconocido de antemano.
+
+Para solucionar este problema se ha realizado el **perfil de velocidad**. Consisten en calcular, para cada punto del circuito, la velocidad máxima a la que el coche puede pasar sin superar el límite de adherencia. Cuando se encuentra en una curva la velocidad viene dada por la adherencia lateral máxima que admite el neumático y por la curvatura k de la trayectoria ($$v_{max} = \sqrt{\frac{a_{y,max}}{|\kappa|}}$$).
+
 
 ## Revisión de la literatura
 
