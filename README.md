@@ -8,6 +8,17 @@ Para estimar este límite de adherencia se han implementado cuatro **modelos de 
 En comparación con el modelo base del que se ha partido, el perfil reduce el tiempo de vuelta del autocross un 56 % y el del skidpad un 57 %, sin salidas de pista. Los modelos de adherencia hacen el perfil de velocidad algo más conservador, a cambio de mejorar el seguimiento de la trayectoria y el margen de frenada. Al final del documento se justifica la configuración elegida para la competición.
 
 ## Contexto del proyecto
+Este proyecto se ha desarrollado en la asignatura Sistemas de Control de Vehículos (Universidad de Málaga). El vehículo se evalúa en la competición UMA-FSD, inspirada en las pruebas dinámicas de la Formula Student Driverless, donde puntúan el tiempo total y las penalizaciones por salidas de pista o colisiones.
+
+| Prueba | Descripción |
+|---|---|
+| E1 — Aceleración | Recta de 75 m desde parado y frenada dentro de la zona de parada |
+| E2 — Skidpad | Vueltas a un círculo de radio constante |
+| E3 — Autocross / Trackdrive | Vuelta a un circuito delimitado por conos |
+| E4 — ACC | Seguimiento de un vehículo líder que frena (control de crucero adaptativo) |
+| E5 — Frenada de emergencia | Autocross con estimador de estado (EKF) y parada ante un obstáculo |
+
+El **modelo base** es el construido durante las prácticas P1-P5: un modelo dinámico de bicicleta (`pasoDinamico`) con estado [X, Y, ψ, vx, vy, r] y entradas [Fx, δ], neumático lineal con saturación por eje, control longitudinal PI, seguimiento de trayectoria con Pure Pursuit, ACC y estimador EKF. En este modelo base el coche circula a una velocidad de referencia constante en cada prueba.
 
 ## Motivación
 
