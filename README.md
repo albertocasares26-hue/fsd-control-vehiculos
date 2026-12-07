@@ -26,6 +26,8 @@ Por ejemplo: en el autocross, el coche circula a 8 m/s durante toda la vuelta. E
 
 Para solucionar este problema se ha realizado el **perfil de velocidad**. Consisten en calcular, para cada punto del circuito, la velocidad máxima a la que el coche puede pasar sin superar el límite de adherencia. Cuando se encuentra en una curva la velocidad viene dada por la adherencia lateral máxima que admite el neumático y por la curvatura k de la trayectoria ($$v_{max} = \sqrt{\frac{a_{y,max}}{|\kappa|}}$$).
 
+A partir de ahí, el perfil se completa respetando la a
+
 
 ## Revisión de la literatura
 
