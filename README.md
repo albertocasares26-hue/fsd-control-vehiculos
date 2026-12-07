@@ -1,6 +1,7 @@
 # Perfil de velocidad limitado por adherencia — Formula Student Driverless
 
 ## Resumen
+Se trata de un proyecto en el que se va a simular un vehículo eléctrico autónomo basado en los vehículos usados en la competición Formula Student Driverless, el vehículo esta construido sobre el modelo de bicicleta en MATLAB.
 
 ## Contexto del proyecto
 
