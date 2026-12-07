@@ -26,7 +26,9 @@ Por ejemplo: en el autocross, el coche circula a 8 m/s durante toda la vuelta. E
 
 Para solucionar este problema se ha realizado el **perfil de velocidad**. Consisten en calcular, para cada punto del circuito, la velocidad máxima a la que el coche puede pasar sin superar el límite de adherencia. Cuando se encuentra en una curva la velocidad viene dada por la adherencia lateral máxima que admite el neumático y por la curvatura k de la trayectoria ($$v_{max} = \sqrt{\frac{a_{y,max}}{|\kappa|}}$$).
 
-A partir de ahí, el perfil se completa respetando la a
+A partir de ahí, se ha completado el perfil respetando la aceleración y frenada máximas, de esta forma el coche conseguirá frenar a tiempo antes de cada curva a la que se enfrente y acelerar al salir de estas. Así se consigue adaptar la velocidad automáticamente a cualquier circuito, sin ajustes manuales.
+
+De todas formas, el perfil solo es tan bueno como la estimación del límite de adherencia en la que se base. Por lo que, suponer un coeficiente de adherencia μ fijo, tal y como estaba el modelo inicial, realiza una gran simplificación. Mientras que, en la realidad el agarre disponible del neumático se reparte entre frenar y girar, disminuye notablemente al aumentar la carga sobre el neumático y depende del ángulo de deriva. Debido a esto, no se ha limitado a implementar el perfil, sino que se estudia cómo cambia al estimar el límite de adherencia con modelos realistas del neumático.
 
 
 ## Revisión de la literatura
