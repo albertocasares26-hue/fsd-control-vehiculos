@@ -1,9 +1,29 @@
-# Proyecto de Sistemas de Control de Vehículos
+# Perfil de velocidad limitado por adherencia — Formula Student Driverless
 
-Este proyecto trata en la mejora de alguna parte de un modelo dado de un vehículo muy sencillo en donde se va ha intentar mejorar para que este modelo sencillo se convierta en un vehículo mucho mas eficiente. Este vehículo es completamente autónomo, en el se van a realizar las mismas pruebas que para los vehículo de competición del formula student. 
+## Resumen
 
-## Contenido
+## Contexto del proyecto
 
-- `L1_dinamica_longitudinal_ALUMNO.mlx`: (qué contiene)
-- `P2_modelo_bicicleta_ALUMNO.mlx`: (qué contiene)
-- `P3_control_ACC_ALUMNO.mlx`: (qué contiene)
+## Motivación
+
+## Revisión de la literatura
+
+## Modelos de adherencia implementados
+
+### 1. Elipse de adherencia combinada
+
+### 2. Sensibilidad a la carga del neumático
+
+### 3. Deriva con saturación (modelo de cepillo)
+
+### 4. Neumático Pacejka
+
+## Estructura del repositorio
+
+## Cómo ejecutarlo
+
+## Resultados frente al modelo base
+
+## Autor
+
+## Referencias
