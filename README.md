@@ -53,6 +53,9 @@ De todas formas, el perfil solo es tan bueno como la estimación del límite de 
 ## Conclusiones
 
 ## Autor
+Alberto Casares Hervías— Grado en Ingeniería Robótica, Electrónica y Mecatrónica, Universidad de Málaga.
+
+**Uso de herramientas de IA.** Durante el proyecto se ha utilizado Claude (Anthropic) como asistente para: apoyo en la programación y depuración de las funciones en MATLAB, análisis de los resultados de las simulaciones, redacción y revisión de este README. Las decisiones de diseño, la ejecución de las simulaciones y la revisión final de código y textos son del autor.
 
 ## Referencias
 1. Formula Student Germany. *Formula Student Rules 2026*, v1.0. https://www.formulastudent.de/fileadmin/user_upload/all/2026/rules/FS-Rules_2026_v1.0.pdf
