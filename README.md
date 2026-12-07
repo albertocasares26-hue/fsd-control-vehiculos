@@ -8,17 +8,16 @@ Para estimar este límite de adherencia se han implementado cuatro **modelos de 
 En comparación con el modelo base del que se ha partido, el perfil reduce el tiempo de vuelta del autocross un 56 % y el del skidpad un 57 %, sin salidas de pista. Los modelos de adherencia hacen el perfil de velocidad algo más conservador, a cambio de mejorar el seguimiento de la trayectoria y el margen de frenada. Al final del documento se justifica la configuración elegida para la competición.
 
 ## Contexto del proyecto
-Este proyecto se ha desarrollado en la asignatura Sistemas de Control de Vehículos (Universidad de Málaga). El vehículo se evalúa en la competición UMA-FSD, inspirada en las pruebas dinámicas de la Formula Student Driverless, donde puntúan el tiempo total y las penalizaciones por salidas de pista o colisiones.
+Este proyecto se ha desarrollado en la asignatura Sistemas de Control de Vehículos (Universidad de Málaga). El vehículo se evalúa en la competición UMA-FSD, inspirada en las pruebas dinámicas de la Formula Student Driverless, donde puntúan el tiempo total y las penalizaciones por salidas de pista o colisiones. Las pruebas, y la simulación del código que corresponde a cada una, son:
 
-| Prueba | Descripción |
-|---|---|
-| E1 — Aceleración | Recta de 75 m desde parado y frenada dentro de la zona de parada |
-| E2 — Skidpad | Vueltas a un círculo de radio constante |
-| E3 — Autocross / Trackdrive | Vuelta a un circuito delimitado por conos |
-| E4 — ACC | Seguimiento de un vehículo líder que frena (control de crucero adaptativo) |
-| E5 — Frenada de emergencia | Autocross con estimador de estado (EKF) y parada ante un obstáculo |
+| Prueba | Simulación | Descripción |
+|---|---|---|
+| Aceleración | E1 | Aceleración máxima durante 75 m seguida de una frenada que debe completarse en menos de 25 m (límite a los 100 m) |
+| Skidpad | E2 | 2,5 vueltas a una trayectoria circular (radio interior 15,25 m, carril de 3 m); solo se cronometra la 2ª vuelta |
+| Autocross | E3 | Una vuelta a un circuito delimitado por conos |
+| ADAS | E4 y E5 | Seguimiento de un vehículo líder con ACC (E4) y autocross con estimador de estado (EKF con GPS + IMU) y frenado de emergencia por TTC ante un obstáculo (E5) |
 
-El **modelo base** es el construido durante las prácticas P1-P5: un modelo dinámico de bicicleta (`pasoDinamico`) con estado [X, Y, ψ, vx, vy, r] y entradas [Fx, δ], neumático lineal con saturación por eje, control longitudinal PI, seguimiento de trayectoria con Pure Pursuit, ACC y estimador EKF. En este modelo base el coche circula a una velocidad de referencia constante en cada prueba.
+El **modelo base** es el simulador construido durante las prácticas P1-P5: un modelo dinámico de bicicleta (`pasoDinamico`) con estado [X, Y, ψ, vx, vy, r] y entradas [Fx, δ], con neumático lineal saturado por eje y cargas normales estáticas (sin transferencia de carga). Incluye un control de velocidad PI, un ACC para el seguimiento del líder, seguimiento de trayectoria con Pure Pursuit en el autocross (en el skidpad el volante va fijo), un estimador de estado EKF que fusiona GPS e IMU y un frenado de emergencia por TTC. En este modelo base las velocidades de referencia se fijan a mano (velocidad de crucero y punto de frenada en la aceleración, velocidad constante en el resto de pruebas), sin tener en cuenta el agarre disponible; ese es el punto de partida que mejora este proyecto.
 
 ## Motivación
 
