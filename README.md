@@ -33,7 +33,7 @@ A partir de ahí, se ha completado el perfil respetando la aceleración y la fre
 De todas formas, el perfil solo es tan bueno como la estimación del límite de adherencia en la que se basa. Por eso, suponer un coeficiente de adherencia μ fijo, tal y como hacía el modelo inicial, es una gran simplificación. En la realidad, el agarre disponible del neumático se reparte entre frenar y girar, el coeficiente de adherencia disminuye ligeramente al aumentar la carga sobre el neumático y la fuerza lateral depende del ángulo de deriva. Debido a esto, el proyecto no se limita a implementar el perfil, sino que estudia cómo cambia al estimar el límite de adherencia con modelos más realistas del neumático.
 
 ## Revisión de la literatura
-**Formula Student Driverless.** Pruebas dinámicas y sus dimensiones, es decir, todo lo que respecta a la competición (aceleración de 75 m, skidpad con círculos interiores de 15,25 m de diámetro y carril de 3 m, autocross y trackdrive) están definidas en la normativa oficial de Formula Studen [1]. Como referencia de un sistema completo en esta competición, el equipo AMZ Driverless de la ETH Zúrich describe la arquitectura de su coche autónomo (percepción, estimación y control) para correr en circuitos desconocidos de antemano [2], que es también la situación de la competición final de este proyecto.
+**Formula Student Driverless.** Las pruebas dinámicas y sus dimensiones (aceleración de 75 m, skidpad con círculos interiores de 15,25 m de diámetro y carril de 3 m, autocross y trackdrive) están definidas en la normativa oficial de Formula Student [1]. Como referencia de un sistema completo en esta competición, el equipo AMZ Driverless de la ETH Zúrich describe la arquitectura de su coche autónomo (percepción, estimación y control) para correr en circuitos desconocidos de antemano [2], que es también la situación de la competición final de este proyecto.
 
 **Perfil de velocidad.** En la planificación de movimiento de vehículos autónomos es habitual separar el problema en dos partes: la trayectoria geométrica y la velocidad con la que se recorre [3]. Kapania, Subosits y Gerdes [4] proponen calcular el perfil de velocidad de tiempo mínimo sobre una trayectoria fija mediante una integración hacia delante y hacia atrás sujeta a los límites de fricción del neumático. Este es el esquema que sigue `perfilVelocidad.m`: velocidad máxima en curva a partir de la curvatura, una pasada hacia delante limitada por la aceleración y otra hacia atrás limitada por la frenada. Heilmeier et al. [10] aplican el mismo esquema hacia delante y hacia atrás en un coche de carreras autónomo real, teniendo en cuenta que los límites de aceleración longitudinal y lateral dependen de la velocidad.
 
@@ -62,7 +62,7 @@ De todas formas, el perfil solo es tan bueno como la estimación del límite de 
 ## Conclusiones
 
 ## Autor
-Alberto Casares Hervías— Grado en Ingeniería Robótica, Electrónica y Mecatrónica, Universidad de Málaga.
+Alberto Casares Hervías — Grado en Ingeniería Robótica, Electrónica y Mecatrónica, Universidad de Málaga.
 
 **Uso de herramientas de IA.** Durante el proyecto se ha utilizado Claude (Anthropic) como asistente para: apoyo en la programación y depuración de las funciones en MATLAB, análisis de los resultados de las simulaciones, redacción y revisión de este README. Las decisiones de diseño, la ejecución de las simulaciones y la revisión final de código y textos son del autor.
 
