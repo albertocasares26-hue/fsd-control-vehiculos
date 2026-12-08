@@ -53,13 +53,21 @@ Desde el programa principal se ha llamado al perfil de velocidad en diferentes s
 Los datos con los que se quiere realizar cualquier simulación se eligen al principio de `principal.mlx`. Para seleccionar un neumático u otro se ha implementado un interruptor de neumático, en el que se elige `datos_neumatico = 'base';` o `datos_neumatico = 'neumatico_real';`. Los modelos se eligen en el bloque CONFIGURACIÓN DE LA SIMULACIÓN. Para que se use el perfil de velocidad, `usar_perfil` debe valer `true`; si vale `false`, se usa el modelo base. Los modelos que se quieren usar en cada simulación se indican en el struct `modelos`, por ejemplo `modelos = struct('elipse', true, 'sensibilidad', true, 'deriva', 'pacejka');`. Con `modelos = struct();` se usa el perfil sin ningún modelo, es decir, el coche adapta la velocidad a cada punto del circuito, pero estima el límite de agarre de la forma más simple: μ fijo, cargas estáticas y agarre lateral y longitudinal independientes. El procedimiento completo de ejecución se explica en el apartado "Cómo ejecutarlo".
 
 ### 1. Elipse de adherencia combinada
-El agarre total del neumático se reparte entre acelerar, frenar o girar, por lo que, lo que se usa en una dirección no se puede usar en las otras ya que no se encuentra disponible [5]. Esto es representado mediante una elipse: (ax / ax,lim)² + (ay / ay,lim)² ≤ 1. Si se despeja, la aceleración longitudinal que se queda disponible cuando ya se usa una aceleración lateral ay es ax,max = ax,lim · √(1 − (ay / ay,lim)²).
+El agarre total del neumático se reparte entre acelerar, frenar o girar, por lo que lo que se usa en una dirección no se puede usar en las otras, ya que no se encuentra disponible [5]. Esto se representa mediante una elipse:
 
-La función elipseAdherencia(ay, p, modo) calcula ese valor. El modo distingue la tracción, que usa la pasada hacia delante del perfil, y la frenada, que usa la pasada hacia atrás.
+$$\left(\frac{a_x}{a_{x,lim}}\right)^2 + \left(\frac{a_y}{a_{y,lim}}\right)^2 \le 1$$
 
-El modelo que se está explicando solo actúa donde se frena o acelera a la vez que se este realizando un giro, es decir, el modelo se utiliza en los momentos en los que el vehículo esta realizando una entrada o salida de una curva. Mientras que, durante una recta, en el que se esta haciendo un proceso de aceleración sin realizar ningún tipo de giro por lo que no tiene ningún tipo de fuerza lateral, el modelo no cambia, el modelo tampoco actúa en el skidpad, donde se realiza una curva a velocidad constante, sin aceleración longitudinal.
+Si se despeja, la aceleración longitudinal que queda disponible cuando ya se usa una aceleración lateral $a_y$ es:
 
-El modelo de la elipse se activa realizando modelos = struct('elipse', true), sin necesidad de añadir ningún parámetro adicional.
+$$a_{x,max} = a_{x,lim}\sqrt{1 - \left(\frac{a_y}{a_{y,lim}}\right)^2}$$
+
+Los semiejes de la elipse son los límites puros del coche con cargas estáticas. El lateral es $a_{y,lim} = g \cdot \min(\mu_d, \mu_t)$: en una curva estacionaria los dos ejes trabajan en la misma proporción, así que el eje con menos rozamiento se satura primero y fija el límite de todo el coche. El longitudinal es $a_{x,lim} = (\mu_d F_{zd} + \mu_t F_{zt})/m$, la suma del agarre de los dos ejes, suponiendo un reparto ideal de frenada (los dos ejes llegan a su límite a la vez). Como los dos límites no son iguales, la curva es una elipse y no un círculo.
+
+La función `elipseAdherencia(ay, p, modo)` calcula ese valor. El modo distingue la tracción, que usa la pasada hacia delante del perfil, y la frenada, que usa la pasada hacia atrás.
+
+El modelo que se está explicando solo actúa donde se frena o acelera a la vez que se está realizando un giro, es decir, el modelo se utiliza en los momentos en los que el vehículo está realizando una entrada o salida de una curva. Mientras que, durante una recta, en la que se está haciendo un proceso de aceleración sin realizar ningún tipo de giro por lo que no hay ningún tipo de aceleración lateral, el modelo no cambia, el modelo tampoco actúa en el skidpad, donde se realiza una curva a velocidad constante, sin aceleración longitudinal.
+
+El modelo de la elipse se activa realizando `modelos = struct('elipse', true);`, sin necesidad de añadir ningún parámetro adicional.
 
 ### 2. Sensibilidad a la carga del neumático
 
