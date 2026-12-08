@@ -78,6 +78,71 @@ El modelo de la elipse se activa realizando `modelos = struct('elipse', true);`,
 ## Estructura del repositorio
 
 ## Cómo ejecutarlo
+## Cómo ejecutarlo
+
+### Requisitos
+- MATLAB con soporte para Live Scripts (`.mlx`).
+- Todos los archivos `.m` del repositorio en la misma carpeta que `principal.mlx` (o añadidos al *path* de MATLAB).
+
+### 1. Elegir la configuración
+Toda la configuración está al principio de `principal.mlx`, en dos bloques:
+
+**Interruptor de neumático**
+- `datos_neumatico = 'base';`: neumático de las prácticas.
+- `datos_neumatico = 'neumatico_real';`: neumático real de Formula Student [7].
+
+**CONFIGURACIÓN DE LA SIMULACIÓN**
+
+| Variable | Qué hace | Valor por defecto |
+|---|---|---|
+| `nombre_sim` | Nombre con el que se guardan los resultados | `'sim12'` |
+| `usar_perfil` | `true`: usa el perfil de velocidad. `false`: modelo base (velocidades fijas de las prácticas) | `true` |
+| `modelos` | Modelos de adherencia activos (ver apartado "Modelos de adherencia implementados") | `struct('sensibilidad', true)` |
+| `opc_perfil` | `k_seg`: factor de seguridad sobre el agarre (1 = 100 %). `alpha_max`: ángulo de deriva máximo de los modelos de deriva | `struct('k_seg', 1, 'alpha_max', 6*pi/180)` |
+| `t_ant` | Anticipación [s] con la que el coche mira el perfil por delante en el autocross. No conviene bajar de 0,3 s: con menos, el coche llega pasado a las curvas cerradas | `0.3` |
+| `margen_E1` | Distancia [m] antes del límite de frenada en la que el perfil de la aceleración detiene el coche | `2` |
+
+### 2. Ejecutar
+Abrir `principal.mlx` y pulsar **Run All**. Se ejecutan las cinco pruebas seguidas (E1 a E5).
+
+> **Importante:** guardar el `.mlx` solo cuando la ejecución haya terminado. Si se guarda antes, las figuras que quedan guardadas son las de la ejecución anterior.
+
+### 3. Qué cambia en cada prueba con `usar_perfil = true`
+No hay que tocar nada más: el principal activa automáticamente lo necesario en cada prueba.
+
+| Prueba | Qué hace el perfil |
+|---|---|
+| E1 – Aceleración | Calcula el perfil de la recta y, a partir de él, la velocidad de crucero y el punto de frenada |
+| E2 – Skidpad | Fija la velocidad del perfil y sustituye el volante fijo por Pure Pursuit (`ctrl.lateral = 'purepursuit'`); a la velocidad del perfil, con el volante fijo el coche subviraría y se saldría del carril |
+| E3 – Autocross | Crea `p.perfil`, que `simularE3` usa como velocidad de referencia en cada punto |
+| E4 – ACC | Sin cambios |
+| E5 – Frenada de emergencia | Igual que E3, pero el perfil se consulta con la posición **estimada** por el EKF |
+
+Con `usar_perfil = false` ninguno de estos cambios se activa y el coche se comporta exactamente como el modelo base.
+
+### 4. Resultados
+Los resultados de cada simulación se guardan en `resultados/resultados_perfil.mat`, dentro de `resultados.practicas.(nombre_sim)`, junto con la configuración usada. Si el archivo ya existe, se añade la nueva simulación sin borrar las anteriores.
+
+Para ver una animación de una prueba ya guardada, desde la Command Window:
+
+    animarSim('sim12', 'E3')
+
+### 5. Circuito de la competición
+El perfil necesita la geometría del circuito, que se calcula con `[s, kappa, P] = geometriaPista(centro, cerrado)`. Esta función es genérica: no contiene datos de ninguna pista, solo recibe los puntos del circuito y calcula la distancia recorrida `s` y la curvatura `kappa` en cada punto. Para usar otro circuito basta con que `centro` contenga sus puntos:
+
+- **Si se da la línea central**: matriz `[x y]` de N×2, en metros y ordenada en el sentido de la marcha. Se usa directamente como `centro`.
+- **Si se dan los conos**: dos matrices `[x y]`, una con los conos de la izquierda y otra con los de la derecha, emparejados uno a uno. La línea central es `centro = (cono_izq + cono_der) / 2`.
+
+Si el circuito es una vuelta cerrada, se llama con `cerrado = true`. Si los puntos tienen ruido o están muy separados, conviene suavizar la línea central antes, porque la curvatura se calcula con tres puntos consecutivos y es sensible a ese ruido.
+
+### 6. Configuración para la competición
+La configuración elegida es la que viene por defecto en `principal.mlx` (sim12):
+
+    datos_neumatico = 'neumatico_real';
+    usar_perfil     = true;
+    modelos         = struct('sensibilidad', true);
+
+La justificación de esta elección está en el apartado "Conclusiones".
 
 ## Resultados frente al modelo base
 
