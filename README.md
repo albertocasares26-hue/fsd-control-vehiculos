@@ -70,6 +70,7 @@ El modelo que se está explicando solo actúa donde se frena o acelera a la vez 
 El modelo de la elipse se activa realizando `modelos = struct('elipse', true);`, sin necesidad de añadir ningún parámetro adicional.
 
 ### 2. Sensibilidad a la carga del neumático
+El coeficiente de adherencia de un neumático es sensible a la carga vertical a la que este está soportando, al aumentar esta carga el coeficiente disminuye ligeramente.
 
 ### 3. Deriva con saturación (modelo de cepillo)
 
