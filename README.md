@@ -79,7 +79,6 @@ El coeficiente de adherencia de un neumático es sensible a la carga vertical a 
 ## Estructura del repositorio
 
 ## Cómo ejecutarlo
-## Cómo ejecutarlo
 
 ### Requisitos
 - MATLAB con soporte para Live Scripts (`.mlx`).
