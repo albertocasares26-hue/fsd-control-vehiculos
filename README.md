@@ -33,6 +33,15 @@ A partir de ahí, se ha completado el perfil respetando la aceleración y la fre
 De todas formas, el perfil solo es tan bueno como la estimación del límite de adherencia en la que se basa. Por eso, suponer un coeficiente de adherencia μ fijo, tal y como hacía el modelo inicial, es una gran simplificación. En la realidad, el agarre disponible del neumático se reparte entre frenar y girar, el coeficiente de adherencia disminuye ligeramente al aumentar la carga sobre el neumático y la fuerza lateral depende del ángulo de deriva. Debido a esto, el proyecto no se limita a implementar el perfil, sino que estudia cómo cambia al estimar el límite de adherencia con modelos más realistas del neumático.
 
 ## Revisión de la literatura
+**Formula Student Driverless.** Pruebas dinámicas y sus dimensiones, es decir, todo lo que respecta a la competición (aceleración de 75 m, skidpad con círculos interiores de 15,25 m de diámetro y carril de 3 m, autocross y trackdrive) están definidas en la normativa oficial de Formula Studen [1]. Como referencia de un sistema completo en esta competición, el equipo AMZ Driverless de la ETH Zúrich describe la arquitectura de su coche autónomo (percepción, estimación y control) para correr en circuitos desconocidos de antemano [2], que es también la situación de la competición final de este proyecto.
+
+**Perfil de velocidad.** En la planificación de movimiento de vehículos autónomos es habitual separar el problema en dos partes: la trayectoria geométrica y la velocidad con la que se recorre [3]. Kapania, Subosits y Gerdes [4] proponen calcular el perfil de velocidad de tiempo mínimo sobre una trayectoria fija mediante una integración hacia delante y hacia atrás sujeta a los límites de fricción del neumático. Este es el esquema que sigue `perfilVelocidad.m`: velocidad máxima en curva a partir de la curvatura, una pasada hacia delante limitada por la aceleración y otra hacia atrás limitada por la frenada.
+
+**Modelos del límite de adherencia.** Milliken y Milliken [5] introducen el diagrama g-g, que representa la combinación de aceleraciones longitudinal y lateral que puede dar el vehículo; es la base de la elipse de adherencia combinada, y su análisis de la transferencia de carga sustenta el modelo de sensibilidad a la carga. Pacejka [6] es la referencia de la mecánica del neumático: en su obra se desarrollan la Fórmula Mágica (Magic Formula), el modelo de cepillo (brush) para la fuerza lateral en función del ángulo de deriva y la dependencia del coeficiente de adherencia con la carga vertical.
+
+**Neumático real.** Los coeficientes de Pacejka del neumático real proceden de Harsh y Shyrokau [7], que parametrizaron la Fórmula Mágica de neumáticos de Formula Student a partir de ensayos en pista realizados en TU Delft. Los datos del vehículo necesarios para el modelo de sensibilidad a la carga (altura del centro de gravedad y vía) se han tomado de la tesis de Harsh [8], sobre el coche de Formula Student de TU Delft al que corresponde ese neumático.
+
+**Modelo base.** El seguimiento de trayectoria del modelo base usa el algoritmo Pure Pursuit [9].
 
 ## Modelos de adherencia implementados
 
