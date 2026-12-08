@@ -44,6 +44,13 @@ De todas formas, el perfil solo es tan bueno como la estimación del límite de 
 **Modelo base.** El seguimiento de trayectoria del modelo base usa el algoritmo Pure Pursuit [9].
 
 ## Modelos de adherencia implementados
+El perfil de velocidad se calcula en el script de matlab denominado como perfilVelocidad.m, este recibe todos los modelos que se quieren activar (modelos.elipse, modelos.sensibilidad, modelos.deriva). Cada uno de estos modelos tienen su propia función y se pueden implementar en el perfil de velocidad tanto por separado como realizando distintas combinaciones entre ellos. Por lo contrario, si no se llama a ninguno de los modelos, el perfil lo que va ha hacer es usar el mismo límite que había en el modelo base. el agarre de cada eje con cargas estáticas, con el límite lateral fijado por el eje de menor rozamiento y el longitudinal por la suma de los dos ejes.
+
+Desde el programa principal se ha llamado al perfil de velocidad realizando diferentes simulaciones con dos tipos de neumáticos. El primero con el que se han realizado ha sido con el neumático que se da de base en el modelo del vehículo (μ = 1,425 delante y 1,5 detrás; rigidez de deriva de 35 000 y 50 000 N/rad), el segundo neumático que se ha usado ha sido un neumático real de Formula Student cuyos coeficientes de Pacejka proceden de ensayos en pista [7] (μ ≈ 1,66 y Cα ≈ 33 350 N/rad en los dos ejes). Se ha decidido usar un neumático real en el que se tengan todos los datos de Pacejka para poder implementar de forma correcta el modelo neumático Pacejka, el cual, va ha ser explicado a continuación.
+
+¿Cómo se configura el perfil de velocidad?
+Los datos con los que se quiere realizar cualquier tipo de simulación se eligen al principio de principal.mlx. Para poder seleccionar un neumático u otro se ha implementado un semáforo de neumático pudiendo llamar a los dos de la siguiente manera: datos_neumatico = 'base'; o datos_neumatico = 'neumatico_real'. Los modelos se eligen en el bloque CONFIGURACIÓN DE LA SIMULACIÓN. Para que el perfil de velocidad se pueda usar perfil_velocidad debe ser igual a true, si este vale false se usará el modelo base. Para implementar el modelo que se requiera en cada momento se usa el mismo struct, por ejemplo modelos = struct('elipse', true, 'sensibilidad', true, 'deriva', 'pacejka'), y con modelos = struct() se usa el perfil sin ningun modelo, es decir, adapta la velocidad a cada punto del circuito, pero estima el límite de agarre de la forma más simple: μ fijo, cargas estáticas y frenar y girar independientes. El procedimiento completo de ejecución se explica en el apartado "Cómo ejecutarlo".
+
 
 ### 1. Elipse de adherencia combinada
 
