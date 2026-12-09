@@ -179,6 +179,64 @@ La configuración elegida es la que viene por defecto en `principal.mlx` (sim12)
 La justificación de esta elección está en el apartado "Conclusiones".
 
 ## Resultados frente al modelo base
+## Resultados frente al modelo base
+
+Se han realizado 22 simulaciones, cada una con una ejecución completa de `principal.mlx` (las cinco pruebas). En todas se ha usado la misma planta (`pasoDinamico`) y los mismos ajustes del perfil (`t_ant = 0.3`, `margen_E1 = 2`, `k_seg = 1`, `alpha_max = 6°`); solo cambian el neumático y los modelos de adherencia activos. Todos los resultados están guardados en `resultados/resultados_perfil.mat`, y cualquiera de ellos se puede reproducir ejecutando el principal con la configuración indicada en las tablas (ver "Cómo ejecutarlo").
+
+### Resumen: modelo base frente a la configuración elegida
+
+| Prueba | Modelo base (sim00) | Configuración elegida (sim12) | Mejora |
+|---|---|---|---|
+| E1 – Aceleración: tiempo hasta 75 m | 4,25 s | 3,93 s | −7,5 % |
+| E1 – Distancia de parada (límite: 100 m) | 98,4 m | 97,4 m | Dentro del límite, con más margen |
+| E2 – Skidpad: 2ª vuelta | 11,76 s | 4,74 s | −60 % |
+| E3 – Autocross: vuelta | 26,32 s | 11,10 s | −58 % |
+| E4 – ACC: separación mínima | 19,3 m | 19,3 m | Igual (el perfil no actúa) |
+| E5 – Frenada de emergencia: distancia al obstáculo | 12,4 m | 20,0 m | Para con más margen |
+
+La sim12 combina dos cambios respecto al modelo base: el perfil de velocidad y el neumático real. Para separar el efecto de cada uno, las tablas siguientes muestran todas las simulaciones con cada neumático.
+
+### Simulaciones con el neumático base (sim00-sim08)
+
+| Sim. | Perfil y modelos | E1 75 m [s] | E1 parada [m] | E2 2ª vuelta [s] | E3 vuelta [s] | E3 error lateral medio / máx. [m] | E5 dist. obstáculo [m] |
+|---|---|---|---|---|---|---|---|
+| sim00 | Sin perfil (modelo base) | 4,25 | 98,4 | 11,76 | 26,32 | 0,10 / 0,62 | 12,4 |
+| sim01 | Perfil sin modelos | 3,94 | 98,5 | 5,09 | 11,49 | 0,27 / 0,71 | 19,5 |
+| sim02 | Elipse | 3,94 | 98,5 | 5,09 | 11,89 | 0,19 / 0,72 | 19,5 |
+| sim03 | Sensibilidad | 3,955 | 96,9 | 5,12 | 11,68 | 0,21 / 0,73 | 19,5 |
+| sim04 | Cepillo | 3,94 | 98,5 | 5,06 | 11,52 | 0,25 / 0,72 | 19,5 |
+| sim05 | Elipse + sensibilidad | 3,955 | 96,9 | 5,13 | 12,12 | 0,18 / 0,72 | 19,5 |
+| sim06 | Elipse + cepillo | 3,94 | 98,5 | 5,06 | 11,90 | 0,19 / 0,72 | 19,5 |
+| sim07 | Sensibilidad + cepillo | 3,955 | 96,9 | 5,16 | 11,72 | 0,20 / 0,73 | 19,5 |
+| sim08 | Elipse + sensibilidad + cepillo | 3,955 | 96,9 | 5,16 | 12,13 | 0,18 / 0,72 | 19,5 |
+
+### Simulaciones con el neumático real (sim09-sim21)
+
+| Sim. | Perfil y modelos | E1 75 m [s] | E1 parada [m] | E2 2ª vuelta [s] | E3 vuelta [s] | E3 error lateral medio / máx. [m] | E5 dist. obstáculo [m] |
+|---|---|---|---|---|---|---|---|
+| sim09 | Sin perfil | 4,25 | 96,3 | 11,57 | 26,32 | 0,10 / 0,63 | 12,7 |
+| sim10 | Perfil sin modelos | 3,92 | 98,6 | 4,71 | 10,94 | 0,19 / 0,77 | 20,0 |
+| sim11 | Elipse | 3,92 | 98,6 | 4,71 | 11,28 | 0,15 / 0,77 | 20,0 |
+| **sim12** | **Sensibilidad** | **3,93** | **97,4** | **4,74** | **11,10** | **0,15 / 0,79** | **20,0** |
+| sim13 | Cepillo | 3,92 | 98,6 | 4,75 | 11,09 | 0,15 / 0,79 | 20,0 |
+| sim14 | Pacejka | 3,92 | 98,6 | 4,83 | 11,20 | 0,15 / 0,79 | 20,0 |
+| sim15 | Elipse + sensibilidad | 3,93 | 97,4 | 4,75 | 11,47 | 0,14 / 0,76 | 20,0 |
+| sim16 | Elipse + cepillo | 3,92 | 98,6 | 4,75 | 11,34 | 0,14 / 0,77 | 20,0 |
+| sim17 | Elipse + Pacejka | 3,92 | 98,6 | 4,83 | 11,40 | 0,14 / 0,77 | 20,0 |
+| sim18 | Sensibilidad + cepillo | 3,93 | 97,4 | 4,87 | 11,27 | 0,14 / 0,79 | 20,0 |
+| sim19 | Sensibilidad + Pacejka | 3,93 | 97,4 | 4,95 | 11,38 | 0,14 / 0,79 | 20,0 |
+| sim20 | Elipse + sensibilidad + cepillo | 3,93 | 97,4 | 4,87 | 11,53 | 0,13 / 0,77 | 20,0 |
+| sim21 | Elipse + sensibilidad + Pacejka | 3,93 | 97,4 | 4,95 | 11,60 | 0,13 / 0,77 | 20,0 |
+
+En E4 (ACC) la separación mínima es de 19,3 m en todas las simulaciones, porque el perfil no actúa en esa prueba.
+
+### Lo que muestran las tablas
+
+- **El perfil es la mejora principal.** Con el mismo neumático (sim00 frente a sim01), el perfil reduce la aceleración un 7 %, el skidpad un 57 % y el autocross un 56 %.
+- **El neumático real solo mejora con el perfil.** Sin perfil, el autocross no cambia (26,32 s en sim00 y en sim09). Con el perfil, baja de 11,49 s (sim01) a 10,94 s (sim10).
+- **Los modelos de adherencia hacen el perfil más conservador.** Con el neumático real, el autocross va de 10,94 s sin modelos a 11,60 s con tres modelos. A cambio, el error lateral medio baja de 0,19 m a 0,13 m.
+- **La sensibilidad es el único modelo que cambia la frenada en recta.** El coche para antes (97,4 m en lugar de 98,6 m), con más margen hasta el límite de 100 m.
+- **Ninguna de las 22 simulaciones se sale de la pista ni choca.**
 
 ## Conclusiones
 
