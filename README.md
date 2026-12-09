@@ -240,6 +240,13 @@ En E4 (ACC) la separación mínima es de 19,3 m en todas las simulaciones, porqu
 - **Ninguna de las 22 simulaciones se sale de la pista ni choca.**
 
 ## Conclusiones
+### Ventaja frente al modelo base
+Como se puede suponer, la principal mejora frente al modelo del que se partía es el perfil de velocidad. En el modelo base las velocidades se fijaban a mano, el perfil reduce el tiempo de la aceleración un 7%, el del skidpad un 57 % y el del autocross un 56 % (de 26,3 s a 11,5 s con el neumático base). También es importante decir que en las simulaciones que se han realizado, gracias a como se ha configurado el perfil de velocidad y los diferentes modelos de adherencia el coche no se ha salido de la pista ni ha chocado.
+
+Los resultados tambien muestran que con un neumático mejor, por si solo (sin la implementación del perfil de velocidad) los tiempos apenas mejoran. Sin el perfil, el neumático real deja el autocross exactamente igual (26,3s) ya que el coche sigue circulando a una velocidad fija. Mientras que con el perfil ese agarre extra se convierte en tiempo, el autocross baja de 11,49 s a 10,94 s (−4,8 %). La mejora es menor que el aumento de agarre (+16 %), porque en las rectas el límite lo pone el motor y no el neumático.
+
+### Efecto de los modelos de adherencia
+
 
 ## Autor
 Alberto Casares Hervías — Grado en Ingeniería Robótica, Electrónica y Mecatrónica, Universidad de Málaga.
