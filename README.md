@@ -70,11 +70,35 @@ El modelo que se está explicando solo actúa donde se frena o acelera a la vez 
 El modelo de la elipse se activa realizando `modelos = struct('elipse', true);`, sin necesidad de añadir ningún parámetro adicional.
 
 ### 2. Sensibilidad a la carga del neumático
-El coeficiente de adherencia de un neumático es sensible a la carga vertical a la que este está soportando, al aumentar esta carga el coeficiente disminuye ligeramente.
+El coeficiente de adherencia de un neumático es sensible a la carga vertical a la que este está soportando, al aumentar esta carga el coeficiente disminuye ligeramente [6]. Cuando la carga es estática esto no ocurre, por lo que, el modelo no tiene efecto, mientras que al girar, frenar o acelerar la carga se transfiere entre ruedas. Lo que hace que la rueda con mas carga gane menos agarre del que pierde la menos cargada, y el conjunto agarra menos.
+
+La ley física usada para el desarrollo de este modelo se basa en la ecuación que define la adherencia en función de la carga vertical, esta ecuación viene definida como:
+μ(Fz) = μ0 · (1 − kμ · (Fz − Fz0) / Fz0)
+Donde Fz0 = m·g/4, define la carga de cada rueda en reposo. ΔFz = m·ay·h_cg/vía, es la transferencia de carga lateral, por último, queda por definir la transferencia de carga longitudinal,  ΔFz = m·ax·h_cg / L.
+
+El escript sensibilidad.m realiza el cálculo de la transferencia de carga lateral (en cada eje) y longitudinal (entre los ejes) y, con la ley de muCarga.m, se obtiene el límite resultante. Los datos del vehículo son la altura del centro de gravedad (0,3 m) y la vía (1,2 m) del coche de TU Delft (Datos del vehículo de donde se han sacado los datos del neumático real) [8]. El reparto de la transferencia lateral entre ejes (lltd = 0,5) es un valor supuesto. La sensibilidad kμ vale 0,084 con el neumático real, obtenida de su coeficiente de Pacejka pDy2 [7]. El neumático base no trae ese dato, así que se ha supuesto kμ = 0,12.
+
+Este modelo es el único que realiza cambios en la frenada durante una recta, teniendo el cuenta el neumático real reduce el límite lateral un 5,2% y el de frenada un 3,3%.
+
+Para poder usar el modelo es necesario activar modelos = struct('sensibilidad', true). Para que el modelo funcione de forma correcta necesita los siguientes parámetros: p.h_cg, p.via, p.lltd y p.k_mu, estos parámetros son definidos en los dos bloques que se han realizado del neumático, es decir, se pueden encontrar tanto en el bloque que contiene el modelo del neumático base y en el modelo del neumático real. kμ es calculado autmáticamente según el criterio elegido en datos_neumatico.
 
 ### 3. Deriva con saturación (modelo de cepillo)
+En un neumático, la fuerza lateral no salta de golpe al máximo de su capacidad, esta crece conforme al ángulo de deriva y se va saturando de forma suave. Este modelo de cepillo (Brush) [6] describe la curva con la misma pendiente inicial (rigidez de deriva Cα) y el mismo máximo (μ·Fz) que el neumático lineal saturado del modelo base: Fy = Cα·α − Cα²/(3·Fmax)·α² + Cα³/(27·Fmax²)·α³, válida hasta el ángulo de saturación αsl = 3·Fmax / Cα. 
+
+La función de matlab definida como neumaticoDerivabrush(alpha, Fz, mu, C) calcula la curva de cada eje. Cuando se aplica este modelo al perfil, el ángulo de deriva permitido en curva se limita a 6° y el límite lateral se reduce en la fracción del pico que da el neumático a ese ángulo, f = Fy(6°) / Fmax. Manda el eje con menor fracción.
+
+Cuando se realiza este modelo con el neumático real, f = 0,946, es decir, el límite lateral baja un 5,4 %. Mientras que, con el neumático del modelo dado de base, el efecto es menor (f = 0,986), esto se debe a que cuando eje trasero llega a los 6° este ya se ha saturado.
+
+Para poder usar este modelo de adherencia es de suma importancia que: modelos = struct('deriva', 'brush');. El ángulo de deriva máximo se cambia en opc_perfil.alpha_max, que por defecto vale 6° (6*pi/180). Esta función es valida para los dos modelos del neumático, ya que simplemente coge los datos que necesita.
 
 ### 4. Neumático Pacejka
+La formula mágica de Pacejka [6] describe el modelo empírico del neumático más usado. Determina la curva medida de fuerza lateral frente a deriva, incluido el pico y la ligera caida posterior:  Fy = D · sin(C · arctan(B·α − E·(B·α − arctan(B·α)))), donde D = μ·Fz es el pico, C la forma de la curva, E la curvatura cerca del pico y B se ajusta para que la rigidez inicial sea Cα.
+
+La función descrita en un script de matlab, definida como modeloDerivaPacejka(alpha, Fz, tir), lo que hace es evaluar la curva con los coeficientes del neumático real [7]. Mientras que, en el perfil se realiza lo mismo que en el modelo de deriva de Brush, usando el mismo límite de 6°.
+
+Cuando en ángulo de deriva tiene el valor del límite (6°), lo que hace Pacejka es dar el 91,4% del pico de fuerza (f = 0,914), este modelo es el modelo de deriva mas conservador, ya que el modelo de deriva de cepillo, con la misma rígidez y el mismo pico, llega antes a su máximo y por eso es mas optimista.
+
+Para lograr acticar el modelo de neumático de Pacejka hay que realizar las siguientes intervenciones en el código: modelos = struct('deriva', 'pacejka'), también hay que tener en cuenta que en el proyecto se ha introducido un neumático real, como se ha comentado anteriormente, para poder realizar este modelo del neumático, es por esto que este modelo solo se puede realizar con los parámetros del modelo del nuemático real, ya que con el modelo del neumático base no se tienen los suficientes datos del neumático como para realizarlo. Dicho esto tambien se quiere hacer enfasis en que se ha preferido tomar un modelo real de un neumático ya usado en la competición que pasar a poner datos aleatorios o inventados. Es por esto que en principal.mlx datos_neumatico = 'neumatico_real' para poder obtener los coeficientes del neumático p.tir. Es alternativo al modelo de cepillo: modelos.deriva admite 'brush' o 'pacejka', pero no los dos a la vez.
 
 ## Estructura del repositorio
 
