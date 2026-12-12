@@ -222,7 +222,7 @@ El perfil necesita la geometría del circuito, que se calcula con `[s, kappa, P]
 Si el circuito es una vuelta cerrada, se llama con `cerrado = true`. Si los puntos tienen ruido o están muy separados, conviene suavizar la línea central antes, porque la curvatura se calcula con tres puntos consecutivos y es sensible a ese ruido.
 
 ### 6. Configuración para la competición
-La configuración elegida es la que viene por defecto en `principal.mlx` (sim12):
+La configuración elegida es la que viene por defecto en `principal.mlx` (la de la sim12, que con el estimador mejorado se guarda como `sim12_ekf`):
 
     datos_neumatico = 'neumatico_real';
     usar_perfil     = true;
