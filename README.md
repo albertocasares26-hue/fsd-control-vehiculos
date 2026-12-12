@@ -134,12 +134,14 @@ Toda la configuración está al principio de `principal.mlx`, en dos bloques:
 
 | Variable | Qué hace | Valor por defecto |
 |---|---|---|
-| `nombre_sim` | Nombre con el que se guardan los resultados | `'sim12'` |
+| `nombre_sim` | Nombre con el que se guardan los resultados | `'sim12_ekf'` |
 | `usar_perfil` | `true`: usa el perfil de velocidad. `false`: modelo base (velocidades fijas de las prácticas) | `true` |
 | `modelos` | Modelos de adherencia activos (ver apartado "Modelos de adherencia implementados") | `struct('sensibilidad', true)` |
 | `opc_perfil` | `k_seg`: factor de seguridad sobre el agarre (1 = 100 %). `alpha_max`: ángulo de deriva máximo de los modelos de deriva | `struct('k_seg', 1, 'alpha_max', 6*pi/180)` |
 | `t_ant` | Anticipación [s] con la que el coche mira el perfil por delante en el autocross. No conviene bajar de 0,3 s: con menos, el coche llega pasado a las curvas cerradas | `0.3` |
 | `margen_E1` | Distancia [m] antes del límite de frenada en la que el perfil de la aceleración detiene el coche | `2` |
+| `t_ant_E5` | Anticipación [s] del perfil en la prueba E5, mayor que en E3 porque el controlador de E5 frena más despacio | `0.6` |
+| `comparar_estimador` | `true`: al final de P5 compara el EKF original con el mejorado (tarda unos minutos). `false`: no la ejecuta | `true` |
 
 ### 2. Ejecutar
 Abrir `principal.mlx` y pulsar **Run All**. Se ejecutan las cinco pruebas seguidas (E1 a E5).
@@ -155,7 +157,7 @@ No hay que tocar nada más: el principal activa automáticamente lo necesario en
 | E2 – Skidpad | Fija la velocidad del perfil y sustituye el volante fijo por Pure Pursuit (`ctrl.lateral = 'purepursuit'`); a la velocidad del perfil, con el volante fijo el coche subviraría y se saldría del carril |
 | E3 – Autocross | Crea `p.perfil`, que `simularE3` usa como velocidad de referencia en cada punto |
 | E4 – ACC | Sin cambios |
-| E5 – Frenada de emergencia | Igual que E3, pero el perfil se consulta con la posición **estimada** por el EKF |
+| E5 – Frenada de emergencia | Igual que E3, pero el perfil se consulta con la posición **estimada** por el EKF mejorado (`estimadorEstado.m`) y con la anticipación `t_ant_E5` |
 
 Con `usar_perfil = false` ninguno de estos cambios se activa y el coche se comporta exactamente como el modelo base.
 
@@ -180,6 +182,7 @@ La configuración elegida es la que viene por defecto en `principal.mlx` (sim12)
     datos_neumatico = 'neumatico_real';
     usar_perfil     = true;
     modelos         = struct('sensibilidad', true);
+    t_ant_E5        = 0.6;
 
 La justificación de esta elección está en el apartado "Conclusiones".
 
@@ -288,7 +291,7 @@ Como ya se ha mencionado, y si se observan los resultados de las simulaciones, r
 - **Valores supuestos.** El reparto de la transferencia lateral entre ejes (`lltd = 0,5`) y la sensibilidad del neumático base (kμ = 0,12) no proceden de datos medidos.
 - **Carga aerodinámica.** No se ha considerado. Con alerones, el agarre aumentaría con la velocidad, y el perfil debería tenerlo en cuenta.
 - **Circuito desconocido.** El perfil se calcula con la pista completa. En un circuito desconocido habría que calcularlo sobre el tramo visible en cada momento, hasta completar el mapa en la primera vuelta.
-- **Estimador.** Con el perfil, el coche va más rápido y el error del EKF aumenta (de 0,36 m a unos 0,44 m de error medio de posición), aunque sigue parando a tiempo ante el obstáculo.
+- **Estimador.** Con el perfil, el EKF original dejaba de ser fiable a alta velocidad. Se ha mejorado y ahora no saca al coche de la pista en ningún escenario probado (ver "Mejora del estimador"). Su limitación es que la velocidad lateral se calcula con un modelo lineal en régimen estacionario, que deja de ser exacto cerca de la saturación del neumático.
 
 ## Autor
 Alberto Casares Hervías — Grado en Ingeniería Robótica, Electrónica y Mecatrónica, Universidad de Málaga.
