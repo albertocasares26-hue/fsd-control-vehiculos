@@ -166,7 +166,7 @@ Los resultados de cada simulación se guardan en `resultados/resultados_perfil.m
 
 Para ver una animación de una prueba ya guardada, desde la Command Window:
 
-    animarSim('sim12', 'E3')
+    animarSim('sim12_ekf', 'E3')
 
 ### 5. Circuito de la competición
 El perfil necesita la geometría del circuito, que se calcula con `[s, kappa, P] = geometriaPista(centro, cerrado)`. Esta función es genérica: no contiene datos de ninguna pista, solo recibe los puntos del circuito y calcula la distancia recorrida `s` y la curvatura `kappa` en cada punto. Para usar otro circuito basta con que `centro` contenga sus puntos:
@@ -270,7 +270,7 @@ donde r es la velocidad de guiñada medida por el giróscopo, corregida con el s
 Al realizar el ajuste se ha llegado a la conclusión de que cuando hay mucha incertidumbre inicial en el sesgo (`P0_sesgo = 0,05²`), ese estado absorbe los errores del modelo en las primeras curvas, lo que hace que se estime un sesgo falso. Al perder el GPS, el rumbo se integra con ese sesgo y el coche se salía. Para solucionarlo se ha integrado `P0_sesgo = 0,01²`, esto corresponde a un giróscopo calibrado, lo que resuelve el problema que se tenía.
 
 ### Resultados del Estimador
-Para medir la mejora se ha simulado una vuelta completa al autocross sin obstáculo, con el perfil de la sim12, comparando el EKF original y el mejorado en tres escenarios y con 5 semillas de ruido cada uno (`comparaEstimador.m`):
+Para medir la mejora se ha simulado una vuelta completa al circuito del autocross, con el esquema de la E5 pero sin obstáculo, con el perfil de la sim12, comparando el EKF original y el mejorado en tres escenarios y con 5 semillas de ruido cada uno (`comparaEstimador.m`):
 
 | Escenario | Estimador | Error EKF medio [m] | Error EKF máx. [m] | Error lateral medio [m] | Error lateral máx. [m] | Vuelta [s] | Salidas de pista |
 |---|---|---|---|---|---|---|---|
@@ -324,7 +324,7 @@ Como ya se ha mencionado, y si se observan los resultados de las simulaciones, r
 - **La planta.** El simulador (`pasoDinamico`) usa cargas estáticas y un neumático lineal saturado, así que no penaliza a un perfil demasiado optimista. Por eso, con esta planta los modelos no pueden demostrar una ventaja de tiempo. Para cuantificarla haría falta una planta con transferencia de carga, adherencia combinada y el neumático de Pacejka.
 - **Valores supuestos.** El reparto de la transferencia lateral entre ejes (`lltd = 0,5`) y la sensibilidad del neumático base (kμ = 0,12) no proceden de datos medidos.
 - **Carga aerodinámica.** No se ha considerado. Con alerones, el agarre aumentaría con la velocidad, y el perfil debería tenerlo en cuenta.
-- **Circuito desconocido.** El perfil se calcula con la pista completa. En un circuito desconocido habría que calcularlo sobre el tramo visible en cada momento, hasta completar el mapa en la primera vuelta.
+- **Circuito desconocido.** En la competición, el simulador proporciona los conos que ve el coche en cada momento, pero el perfil actual se calcula con la pista completa. Habría que recalcularlo sobre el tramo visible en cada momento, con velocidad final cero al final del tramo, hasta completar el mapa en la primera vuelta; `perfilVelocidad.m` ya admite tramos abiertos (`cerrado = false`, `v_ini`, `v_fin`). No se ha implementado por falta de tiempo y queda como trabajo futuro.
 - **Estimador.** Con el perfil, el EKF original dejaba de ser fiable a alta velocidad. Se ha mejorado y ahora no saca al coche de la pista en ningún escenario probado (ver "Mejora del estimador"). Su limitación es que la velocidad lateral se calcula con un modelo lineal en régimen estacionario, que deja de ser exacto cerca de la saturación del neumático.
 
 ## Autor
