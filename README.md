@@ -166,7 +166,7 @@ Una subcarpeta por simulación (`simNN`), con una imagen por prueba: `simNN_prue
 
 ### Requisitos
 - MATLAB con soporte para Live Scripts (`.mlx`).
-- Todos los archivos `.m` del repositorio en la misma carpeta que `principal.mlx` (o añadidos al *path* de MATLAB).
+- Descargar el repositorio y trabajar dentro de la carpeta `codigo/`, que contiene `principal.mlx` y todos los archivos `.m` que necesita (o añadir esa carpeta al *path* de MATLAB).
 
 ### 1. Elegir la configuración
 Toda la configuración está al principio de `principal.mlx`, en dos bloques:
@@ -189,7 +189,7 @@ Toda la configuración está al principio de `principal.mlx`, en dos bloques:
 | `comparar_estimador` | `true`: al final de P5 compara el EKF original con el mejorado (tarda unos minutos). `false`: no la ejecuta | `true` |
 
 ### 2. Ejecutar
-Abrir `principal.mlx` y pulsar **Run All**. Se ejecutan las cinco pruebas seguidas (E1 a E5).
+Abrir `codigo/principal.mlx` y pulsar **Run All**. Se ejecutan las cinco pruebas seguidas (E1 a E5).
 
 > **Importante:** guardar el `.mlx` solo cuando la ejecución haya terminado. Si se guarda antes, las figuras que quedan guardadas son las de la ejecución anterior.
 
@@ -207,7 +207,7 @@ No hay que tocar nada más: el principal activa automáticamente lo necesario en
 Con `usar_perfil = false` ninguno de estos cambios se activa y el coche se comporta exactamente como el modelo base.
 
 ### 4. Resultados
-Al ejecutar el principal, los resultados de cada simulación se guardan en `resultados/resultados_perfil.mat`, dentro de `resultados.practicas.(nombre_sim)`, junto con la configuración usada. Este archivo no se incluye en el repositorio, ya que sus resultados están recogidos en las tablas de este README: se crea automáticamente la primera vez que se ejecuta el principal, y en las siguientes ejecuciones se añade cada nueva simulación sin borrar las anteriores.
+Al ejecutar el principal, los resultados de cada simulación se guardan en `codigo/resultados/resultados_perfil.mat`, dentro de `resultados.practicas.(nombre_sim)`, junto con la configuración usada. Este archivo no se incluye en el repositorio, ya que sus resultados están recogidos en las tablas de este README: se crea automáticamente la primera vez que se ejecuta el principal, y en las siguientes ejecuciones se añade cada nueva simulación sin borrar las anteriores.
 
 Para ver una animación de una simulación, primero hay que ejecutar el principal con esa configuración y después, desde la Command Window:
 
@@ -328,7 +328,7 @@ Para medir la mejora se ha simulado una vuelta completa al circuito del autocros
 
 Se ha considerado como salida de la pista, el momento en el que se obtiene un error lateral mayor a 1,5 m, ya que como dicen las normas de la competición la pista tiene 3 m de carril.
 
-![Comparación del estimador](resultados/graficas/sim12_ekf/sim12_ekf_E5_comparacion-estimador.png)
+![Comparación del estimador](resultado_graficas2/sim12_ekf/sim12_ekf_E5_comparacion-estimador.png)
 
 El estimador mejorado reduce el error de posición entre un 42 % y un 47 % y el error lateral medio entre un 28 % y un 49 %, y pasa de 8 salidas de pista en 15 vueltas a ninguna, también con sesgo del giróscopo y con pérdida de GPS. El tiempo de vuelta es prácticamente el mismo: **la mejora es de fiabilidad, no de velocidad.**
 
