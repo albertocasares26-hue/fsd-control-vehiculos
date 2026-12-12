@@ -117,6 +117,51 @@ Para activar el modelo de neumático de Pacejka hay que poner `modelos = struct(
 
 ## Estructura del repositorio
 
+    fsd-control-vehiculos/
+    ├── README.md
+    ├── codigo/                  Código MATLAB del proyecto
+    ├── resultado_graficas1/     Gráficas sim00-sim08 (neumático base)
+    ├── resultado_graficas2/     Gráficas sim09-sim14 y sim12_ekf (neumático real)
+    └── resultado_graficas3/     Gráficas sim15-sim21 (neumático real)
+
+### `codigo/`
+Todos los archivos deben estar en la misma carpeta que `principal.mlx` (ver "Cómo ejecutarlo").
+
+| Grupo | Archivo | Qué hace |
+|---|---|---|
+| **Programa principal** | `principal.mlx` | Ejecuta las cinco pruebas (E1-E5) con la configuración elegida y guarda los resultados |
+| **Planta** | `pasoDinamico.m` | Modelo dinámico de bicicleta usado en todas las simulaciones |
+| | `pasoCinematico.m` | Modelo cinemático de bicicleta, para comparar en el skidpad (E2) |
+| | `pasoLongitudinal.m` | Modelo solo longitudinal de la práctica P1; se conserva como referencia (E1 usa ahora `pasoDinamico`) |
+| | `pasoDinamicoReal.m` | Planta con transferencia de carga y sensibilidad μ(Fz) (`p.sens = true`); no se usa en las simulaciones, queda como base del trabajo futuro (ver "Limitaciones") |
+| **Simuladores** | `simularE1.m` … `simularE5.m` | Simulación de cada prueba |
+| | `generarPista.m` | Genera la línea central del circuito del autocross |
+| | `liderVel.m` | Velocidad del vehículo líder en el ACC (E4) |
+| | `errorLateral.m` | Distancia del coche a la línea central |
+| | `informarVueltas.m` | Muestra los tiempos de vuelta del skidpad |
+| **Control** | `controlVelocidadSimple.m` | Control PI de velocidad |
+| | `controlLongitudinal.m` | ACC (seguimiento del líder) |
+| | `controlLateral.m` | Pure Pursuit |
+| | `buscarPuntoAdelante.m` | Punto de anticipación de Pure Pursuit |
+| | `frenadoEmergencia.m` | Frenado de emergencia por TTC |
+| **Perfil de velocidad** | `perfilVelocidad.m` | Calcula el perfil con los modelos de adherencia activos |
+| | `velocidadPerfil.m` | Velocidad de referencia en cada instante (anticipación `t_ant`) |
+| | `geometriaPista.m` | Distancia recorrida y curvatura a partir de los puntos del circuito |
+| **Modelos de adherencia** | `elipseAdherencia.m` | Modelo 1: elipse de adherencia combinada |
+| | `sensibilidad.m`, `muCarga.m` | Modelo 2: sensibilidad a la carga y ley μ(Fz) |
+| | `neumaticoDerivabrush.m` | Modelo 3: deriva con saturación (cepillo) |
+| | `modeloDerivaPacejka.m` | Modelo 4: Fórmula Mágica de Pacejka |
+| | `test_elipseAdherencia.m` | Prueba del modelo de la elipse (se ejecuta a mano) |
+| **Estimación** | `sensores.m` | Medidas simuladas del GPS y la IMU, con ruido |
+| | `estimadorEstado.m` | EKF mejorado (ver "Mejora del estimador") |
+| | `estimadorEstadoP5.m` | EKF original de la P5, solo para la comparación |
+| | `comparaEstimador.m` | Compara los dos EKF en vuelta completa |
+| **Animaciones** | `animarSim.m` | Anima una prueba de una simulación guardada |
+| | `animarE1.m` … `animarE5.m` | Animación de cada prueba (las llama `animarSim`) |
+
+### Carpetas de gráficas
+Una subcarpeta por simulación (`simNN`), con una imagen por prueba: `simNN_prueba_que-muestra.png` (por ejemplo, `sim00_E1_velocidad.png`). La configuración de cada simulación está en las tablas de "Resultados frente al modelo base". La carpeta `sim12_ekf` contiene además la comparación de estimadores (`sim12_ekf_E5_comparacion-estimador.png`).
+
 ## Cómo ejecutarlo
 
 ### Requisitos
