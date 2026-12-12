@@ -318,7 +318,7 @@ La opción más rápida que se ha obtenido de las diferentes simulaciones es la 
 
 Como ya se ha mencionado, el modelo de sensibilidad es el único que da un pequeño margen de frenada en la prueba de la aceleración, llegando a pararse a los 97,4 m en vez de a los 98,6 m teniendo el límite de los 100 m. Además el modelo también realiza una mejora de la trazada ya que el error lateral medio disminuye de 0,19 m a 0,15 m y, por último, el parámetro principal de este modelo, kμ, se obtiene de los datos medidos del neumático, no de un valor supuesto.
 
-Como ya se ha mencionado, y si se observan los resultados de las simulaciones, realizar el perfil con más modelos no compensa, ya que en la sim21 por ejemplo, teniendo los 3 modelos, el límite lateral tan solo disminuye 2 cm mientras que tarda medio segundo más que teniendo solo el modelo de la sensibilidad.
+Como ya se ha mencionado, y si se observan los resultados de las simulaciones, realizar el perfil con más modelos no compensa, ya que en la sim21 por ejemplo, teniendo los 3 modelos, el error lateral medio tan solo disminuye 2 cm mientras que tarda medio segundo más que teniendo solo el modelo de la sensibilidad.
 
 ### Limitaciones y trabajo futuro
 - **La planta.** El simulador (`pasoDinamico`) usa cargas estáticas y un neumático lineal saturado, así que no penaliza a un perfil demasiado optimista. Por eso, con esta planta los modelos no pueden demostrar una ventaja de tiempo. Para cuantificarla haría falta una planta con transferencia de carga, adherencia combinada y el neumático de Pacejka.
