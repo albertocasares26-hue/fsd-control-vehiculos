@@ -1,0 +1,11 @@
+Carpeta de graficas de las simulaciones con el neumatico real del perfil de velocidad desde la sim09 hasta la sim14.
+
+Una subcarpeta por simulacion: sim00, sim01, ... sim21.
+Nombre de cada imagen:  simNN_prueba_que-muestra.png
+  simNN  -> numero de simulacion con dos cifras (sim00 = referencia sin perfil ... sim21)
+  prueba -> E1, E2, E3, E4 o E5
+  ejemplo: sim00/sim00_E1_velocidad.png, sim07/sim07_E3_autocross.png
+Graficas que comparan varias simulaciones: subcarpeta comparativas, nombre comparativa_prueba_que-muestra.png
+
+Los datos numericos de todas las simulaciones estan en ..\resultados_perfil.mat
+(variable resultados.practicas.simNN).
