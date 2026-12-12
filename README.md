@@ -162,9 +162,9 @@ No hay que tocar nada más: el principal activa automáticamente lo necesario en
 Con `usar_perfil = false` ninguno de estos cambios se activa y el coche se comporta exactamente como el modelo base.
 
 ### 4. Resultados
-Los resultados de cada simulación se guardan en `resultados/resultados_perfil.mat`, dentro de `resultados.practicas.(nombre_sim)`, junto con la configuración usada. Si el archivo ya existe, se añade la nueva simulación sin borrar las anteriores.
+Al ejecutar el principal, los resultados de cada simulación se guardan en `resultados/resultados_perfil.mat`, dentro de `resultados.practicas.(nombre_sim)`, junto con la configuración usada. Este archivo no se incluye en el repositorio, ya que sus resultados están recogidos en las tablas de este README: se crea automáticamente la primera vez que se ejecuta el principal, y en las siguientes ejecuciones se añade cada nueva simulación sin borrar las anteriores.
 
-Para ver una animación de una prueba ya guardada, desde la Command Window:
+Para ver una animación de una simulación, primero hay que ejecutar el principal con esa configuración y después, desde la Command Window:
 
     animarSim('sim12_ekf', 'E3')
 
@@ -188,7 +188,7 @@ La justificación de esta elección está en el apartado "Conclusiones".
 
 ## Resultados frente al modelo base
 
-Se han realizado 22 simulaciones, cada una con una ejecución completa de `principal.mlx` (las cinco pruebas). En todas se ha usado la misma planta (`pasoDinamico`) y los mismos ajustes del perfil (`t_ant = 0.3`, `margen_E1 = 2`, `k_seg = 1`, `alpha_max = 6°`); solo cambian el neumático y los modelos de adherencia activos. Todos los resultados están guardados en `resultados/resultados_perfil.mat`, y cualquiera de ellos se puede reproducir ejecutando el principal con la configuración indicada en las tablas (ver "Cómo ejecutarlo").
+Se han realizado 22 simulaciones, cada una con una ejecución completa de `principal.mlx` (las cinco pruebas). En todas se ha usado la misma planta (`pasoDinamico`) y los mismos ajustes del perfil (`t_ant = 0.3`, `margen_E1 = 2`, `k_seg = 1`, `alpha_max = 6°`); solo cambian el neumático y los modelos de adherencia activos. Cualquiera de ellos se puede reproducir ejecutando el principal con la configuración indicada en las tablas (ver "Cómo ejecutarlo").
 
 ### Resumen: modelo base frente a la configuración elegida
 
