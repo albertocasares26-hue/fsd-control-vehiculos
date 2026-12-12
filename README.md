@@ -135,10 +135,10 @@ Todos los archivos deben estar en la misma carpeta que `principal.mlx` (ver "Có
 | | `pasoLongitudinal.m` | Modelo solo longitudinal de la práctica P1; se conserva como referencia (E1 usa ahora `pasoDinamico`) |
 | | `pasoDinamicoReal.m` | Planta con transferencia de carga y sensibilidad μ(Fz) (`p.sens = true`); no se usa en las simulaciones, queda como base del trabajo futuro (ver "Limitaciones") |
 | **Simuladores** | `simularE1.m` … `simularE5.m` | Simulación de cada prueba |
-| | `generarPista.m` | Genera la línea central del circuito del autocross |
+| | `generarPista.m` | Genera el circuito cerrado del autocross (el de la P4): línea central y posición de los conos de cada lado |
 | | `liderVel.m` | Velocidad del vehículo líder en el ACC (E4) |
 | | `errorLateral.m` | Distancia del coche a la línea central |
-| | `informarVueltas.m` | Muestra los tiempos de vuelta del skidpad |
+| | `informarVueltas.m` | Muestra en la consola el tiempo de la 2.ª vuelta del skidpad y avisa si el coche se sale del carril |
 | **Control** | `controlVelocidadSimple.m` | Control PI de velocidad |
 | | `controlLongitudinal.m` | ACC (seguimiento del líder) |
 | | `controlLateral.m` | Pure Pursuit |
