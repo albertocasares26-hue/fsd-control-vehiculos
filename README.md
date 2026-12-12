@@ -256,7 +256,41 @@ Gracias al perfil de velocidad el coche va mucho mas rápido y la velocidad de e
 Para comprobar si el EKF original aguanta la velocidad del perfil, se ha simulado una vuelta completa al circuito del autocross con el mismo esquema de la E5 (sensores con ruido y estimador), pero sin obstáculo. Con el EKF original, el coche se salía de la pista en 8 de 15 vueltas (3 escenarios con 5 repeticiones cada uno). En la E5 real esto no llega a ocurrir, porque el coche se detiene ante el obstáculo antes de la primera curva.
 
 ### Los tres cambios
+Se ha modificado `estimadorEstado.m`, manteniendo su interfaz, con tres cambios que solo funcionan juntos (añadir solo uno no mejora o incluso empeora la estimación):
 
+1. **Velocidad lateral en la predicción.** vy se obtiene del modelo de bicicleta en régimen estacionario, con la rigidez de deriva trasera del neumático real:
+
+$$v_y = r\left(l_t - \frac{m\,l_d\,v_x^2}{C_{\alpha t}\,L}\right)$$
+
+donde r es la velocidad de guiñada medida por el giróscopo, corregida con el sesgo estimado.
+
+2. **Matriz Q calculada a partir de los sensores** en vez de valores fijos. El rumbo que debe seguir el coche se integra con el ruido del giróscopo, la velocidad se integra con el ruido del acelerómetro y la posición se integra con el error del modelo de vy.
+3. **Sesgo del giróscopo como quinto estado** del filtro: [X, Y, ψ, vx, b], con r = giro medido − b.
+
+Al realizar el ajuste se ha llegado a la conclusión de que cuando hay mucha incertidumbre inicial en el sesgo (`P0_sesgo = 0,05²`), ese estado absorbe los errores del modelo en las primeras curvas, lo que hace que se estime un sesgo falso. Al perder el GPS, el rumbo se integra con ese sesgo y el coche se salía. Para solucionarlo se ha integrado `P0_sesgo = 0,01²`, esto corresponde a un giróscopo calibrado, lo que resuelve el problema que se tenía.
+
+### Resultados del Estimador
+Para medir la mejora se ha simulado una vuelta completa al autocross sin obstáculo, con el perfil de la sim12, comparando el EKF original y el mejorado en tres escenarios y con 5 semillas de ruido cada uno (`comparaEstimador.m`):
+
+| Escenario | Estimador | Error EKF medio [m] | Error EKF máx. [m] | Error lateral medio [m] | Error lateral máx. [m] | Vuelta [s] | Salidas de pista |
+|---|---|---|---|---|---|---|---|
+| Normal | EKF P5 | 0,334 | 0,96 | 0,384 | 1,79 | 11,81 | 3/5 |
+| Normal | Mejorado | 0,188 | 0,83 | 0,262 | 1,20 | 11,73 | 0/5 |
+| Sesgo del giróscopo (0,02 rad/s) | EKF P5 | 0,335 | 0,97 | 0,399 | 1,73 | 11,83 | 3/5 |
+| Sesgo del giróscopo (0,02 rad/s) | Mejorado | 0,194 | 0,83 | 0,287 | 1,13 | 11,75 | 0/5 |
+| Corte de GPS de 1 s | EKF P5 | 0,387 | 1,68 | 0,535 | 3,47 | 14,06 | 2/5 |
+| Corte de GPS de 1 s | Mejorado | 0,205 | 0,84 | 0,271 | 1,01 | 11,72 | 0/5 |
+
+Se ha considerado como salida de la pista, el momento en el que se obtiene un error lateral mayor a 1,5m, ya que como dicen las normas de la competición la pista tiene 3m de carril.
+
+![Comparación del estimador](resultados/graficas/sim12_ekf/sim12_ekf_E5_comparacion-estimador.png)
+
+El estimador mejorado reduce el error de posición entre un 42 % y un 47 % y el error lateral medio entre un 28 % y un 49 %, y pasa de 8 salidas de pista en 15 vueltas a ninguna, también con sesgo del giróscopo y con pérdida de GPS. El tiempo de vuelta es prácticamente el mismo: **la mejora es de fiabilidad, no de velocidad.**
+
+En la prueba del frenado de emergencia, tal y como esta definida, con el obstáculo a 29m, el coche consigue pararse a los 1,6 s, esta mejora apenas se nota, ya que se detiene  a 19,3m del obstáculo y con el EFK original el coche se detenía a 20m del obstáculo, sin llegar a chocar. Las pruebas E1 a E4 no usan el estimador y dan exactamente los mismos resultados que la sim12, por lo que las tablas anteriores siguen siendo válidas.
+
+### Anticipación en E5 (`t_ant_E5`)
+En la prueba en la que entra el estimador, la prueba del frenado de emergencia, se usa el control longitudinal del ACC, esto hace que el coche frene mas despacio de lo que lo hace el PI del autocross. Con la anticipación de E3 (0,3 s) el coche se saldría de la pista, esto también pasaría con el estado real. Es por esto que se usa un tiempo de anticipación de 0,6s, `t_ant_E5 = 0,6 s`, gracias a este tiempo de anticipación se consigue completar la vuelta.
 
 ## Conclusiones
 ### Ventaja frente al modelo base
