@@ -7,6 +7,9 @@ Para estimar este límite de adherencia se han implementado cuatro **modelos de 
 
 En comparación con el modelo base del que se ha partido, el perfil reduce el tiempo de vuelta del autocross un 56 % y el del skidpad un 57 %, sin salidas de pista. Los modelos de adherencia hacen el perfil de velocidad algo más conservador, a cambio de mejorar el seguimiento de la trayectoria y el margen de frenada. Al final del documento se justifica la configuración elegida para la competición.
 
+El perfil de velocidad consigue que el coche vaya mucho mas rápido, por lo que se ha decidido hacer una pequeña mejora en el estimador de estado (EFK). En el simulador, la única prueba que que lo utiliza, es al prueba de la frenada de emergencia, ya que es la única en la que se tienen sensores con ruido y por tanto la que reproduce como funcionaría un coche real que nunca conoce su posición exacta. Con el diseño original, el EFK no era lo suficiente fiable con el perfil implementado. 
+
+
 ## Contexto del proyecto
 Este proyecto se ha desarrollado en la asignatura Sistemas de Control de Vehículos (Universidad de Málaga). El vehículo se evalúa en la competición UMA-FSD, inspirada en las pruebas dinámicas de la Formula Student Driverless, donde puntúan el tiempo total y las penalizaciones por salidas de pista o colisiones. Las pruebas, y la simulación del código que corresponde a cada una, son:
 
@@ -41,7 +44,7 @@ De todas formas, el perfil solo es tan bueno como la estimación del límite de 
 
 **Neumático real.** Los coeficientes de Pacejka del neumático real proceden de Harsh y Shyrokau [7], que parametrizaron la Fórmula Mágica de neumáticos de Formula Student a partir de ensayos en pista realizados en TU Delft. Los datos del vehículo necesarios para el modelo de sensibilidad a la carga (altura del centro de gravedad y vía) se han tomado de la tesis de Harsh [8], sobre el coche de Formula Student de TU Delft al que corresponde ese neumático.
 
-**Modelo base.** El seguimiento de trayectoria del modelo base usa el algoritmo Pure Pursuit [9].
+**Modelo base.** El seguimiento de trayectoria del modelo base usa el algoritmo Pure Pursuit [9]. Con la implementación de la pequeña mejora del estimador de estado, se usa un filtro de Kalman extendido (EFK), este combin aGPS e IMU. El filtro de Kalman fue propuesto por Kalman [11] para sistemas lineales, y su extensión a sistemas no lineales gracias a la linealización del modelo en cada paso que se describe en Thrun, Burgard y Fox [12]. La mejora del estimador de este proyecto parte de esa formulación.
 
 ## Modelos de adherencia implementados
 El perfil de velocidad se calcula en la función de MATLAB `perfilVelocidad.m`, que recibe todos los modelos que se quieren activar (`modelos.elipse`, `modelos.sensibilidad`, `modelos.deriva`). Cada uno de estos modelos tiene su propia función y se puede usar en el perfil de velocidad tanto por separado como combinado con los demás. Por el contrario, si no se activa ninguno de los modelos, el perfil usa el mismo límite de agarre que la planta del modelo base: el agarre de cada eje con cargas estáticas, con el límite lateral fijado por el eje de menor rozamiento y el longitudinal por la suma de los dos ejes.
@@ -239,6 +242,19 @@ En E4 (ACC) la separación mínima es de 19,3 m en todas las simulaciones, porqu
 - **La sensibilidad es el único modelo que cambia la frenada en recta.** El coche para antes (97,4 m en lugar de 98,6 m), con más margen hasta el límite de 100 m.
 - **Ninguna de las 22 simulaciones se sale de la pista ni choca.**
 
+## Mejora del estimador (consecuencia del perfil)
+
+### El problema
+Gracias al perfil de velocidad el coche va mucho mas rápido y la velocidad de este varía, a esta velocidad el estimador de estado de la P5 deja de ser fiable. Este estimador de estado (EFK) lo que hace es estimar la posición, el rumbo y la velocidad [X, Y, ψ, vx], predice con la IMU (giróscopio y acelerómetro) y corrige con el GPS (20 Hz, σ = 0,5 m). Tenía tres limitaciones:
+- **Suponía que el coche no derrapa (vy = 0).** A 8 m/s (velocidad que a la que iba el coche en el modelo base), es una buena aproximación, pero con la implementación del perfil y el aumento de esta velocidad (hasta unos 30 m/s y 15 m/s² de aceleración lateral) el coche derrapa en las curvas y la posición predicha se desvía.
+- **Su matriz Q era muy grande.** El filtro se estaba fiando tan solo del GPS, por lo que, el error de posición quedaba al nivel del ruido del GPS (~0,33 m) y el control lateral seguía ese ruido.
+- **No tenía en cuenta el sesgo del giróscopo**, el simulador permite que se active.
+
+Para comprobar si el EKF original aguanta la velocidad del perfil, se ha simulado una vuelta completa al circuito del autocross con el mismo esquema de la E5 (sensores con ruido y estimador), pero sin obstáculo. Con el EKF original, el coche se salía de la pista en 8 de 15 vueltas (3 escenarios con 5 repeticiones cada uno). En la E5 real esto no llega a ocurrir, porque el coche se detiene ante el obstáculo antes de la primera curva.
+
+### Los tres cambios
+
+
 ## Conclusiones
 ### Ventaja frente al modelo base
 Como se puede suponer, la principal mejora frente al modelo del que se partía es el perfil de velocidad. En el modelo base las velocidades se fijaban a mano, el perfil reduce el tiempo de la aceleración un 7%, el del skidpad un 57 % y el del autocross un 56 % (de 26,3 s a 11,5 s con el neumático base). También es importante decir que en las simulaciones que se han realizado, gracias a cómo se ha configurado el perfil de velocidad y los diferentes modelos de adherencia el coche no se ha salido de la pista ni ha chocado.
@@ -290,3 +306,5 @@ Alberto Casares Hervías — Grado en Ingeniería Robótica, Electrónica y Meca
 8. Harsh, D. (2018). *Full Vehicle Model of a Formula Student Car* (tesis de máster). Delft University of Technology.
 9. Coulter, R. C. (1992). *Implementation of the Pure Pursuit Path Tracking Algorithm* (CMU-RI-TR-92-01). Carnegie Mellon University.
 10. Heilmeier, A., Wischnewski, A., Hermansdorfer, L., Betz, J., Lienkamp, M. y Lohmann, B. (2020). Minimum curvature trajectory planning and control for an autonomous race car. *Vehicle System Dynamics*, 58(10), 1497–1527. https://doi.org/10.1080/00423114.2019.1631455
+11. Kalman, R. E. (1960). A New Approach to Linear Filtering and Prediction Problems. *Journal of Basic Engineering*, 82(1), 35–45. https://doi.org/10.1115/1.3662552
+12. Thrun, S., Burgard, W. y Fox, D. (2005). *Probabilistic Robotics*. MIT Press.
