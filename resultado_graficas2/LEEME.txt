@@ -1,11 +1,13 @@
-Carpeta de graficas de las simulaciones con el neumatico real del perfil de velocidad desde la sim09 hasta la sim14.
+Carpeta de gráficas de las simulaciones con el neumático real del perfil de velocidad, desde la sim09 hasta la sim14, y de la sim12_ekf.
 
-Una subcarpeta por simulacion: sim00, sim01, ... sim21.
-Nombre de cada imagen:  simNN_prueba_que-muestra.png
-  simNN  -> numero de simulacion con dos cifras (sim00 = referencia sin perfil ... sim21)
+Una subcarpeta por simulación: sim09, sim10, ..., sim14 y sim12_ekf.
+Nombre de cada imagen: simNN_prueba_que-muestra.png
+  simNN  -> número de simulación con dos cifras
   prueba -> E1, E2, E3, E4 o E5
-  ejemplo: sim00/sim00_E1_velocidad.png, sim07/sim07_E3_autocross.png
-Graficas que comparan varias simulaciones: subcarpeta comparativas, nombre comparativa_prueba_que-muestra.png
+  ejemplo: sim09/sim09_E1_velocidad.png, sim12/sim12_E3_autocross.png
 
-Los datos numericos de todas las simulaciones estan en ..\resultados_perfil.mat
-(variable resultados.practicas.simNN).
+sim12_ekf es la configuración elegida para la competición (sim12) con el estimador mejorado.
+Además de las 8 gráficas habituales, incluye la comparación entre el estimador de la P5 y el mejorado:
+sim12_ekf/sim12_ekf_E5_comparacion-estimador.png
+
+La configuración de cada simulación y sus resultados numéricos están en las tablas del README.
